@@ -1,0 +1,77 @@
+@model ZymrDashboardMvc.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm kpi-card">
+            <div class="card-body text-center">
+                <div class="kpi-title">Total Users</div>
+                <div class="kpi-value">@Model.TotalUsers</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">Users Created Per Day (Last 30 Days)</div>
+            <div class="card-body" style="height: 320px;">
+                <canvas id="perDayChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">Avatar Distribution</div>
+            <div class="card-body" style="height: 320px;">
+                <canvas id="avatarChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">Signup Hour of Day (UTC)</div>
+            <div class="card-body" style="height: 320px;">
+                <canvas id="hourChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">Recently Joined</div>
+            <div class="card-body">
+                <ul class="list-unstyled recent-users mb-0">
+                    @foreach (var u in Model.RecentUsers)
+                    {
+                        <li class="d-flex align-items-center mb-3">
+                            <img class="avatar me-3" src="@(string.IsNullOrWhiteSpace(u.avatar) ? Url.Content("~/img/no-avatar.png") : u.avatar)" alt="avatar" />
+                            <div>
+                                <div class="fw-semibold">@u.name</div>
+                                <small class="text-muted">@u.location</small>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js"></script>
+    <script>
+        window.__dashboardData = {
+          perDayLabels: @Html.Raw(Model.CreatedPerDayLabelsJson),
+          perDayCounts: @Html.Raw(Model.CreatedPerDayCountsJson),
+          avatarCounts: @Html.Raw(Model.AvatarCountsJson),
+          hourCounts: @Html.Raw(Model.SignupHoursCountsJson)
+        };
+        renderDashboardCharts(window.__dashboardData);
+    </script>
+}
+

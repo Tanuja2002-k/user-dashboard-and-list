@@ -1,0 +1,23 @@
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --primary:#2563eb;
+  --border:#e5e7eb;
+}
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+.card{ background:var(--card); border:1px solid var(--border); }
+.card-header{ color:var(--text); font-weight:600; }
+.kpi-card .kpi-title{ font-size:.9rem; color:var(--muted); }
+.kpi-card .kpi-value{ font-size:2rem; font-weight:700; }
+.avatar{ width:40px; height:40px; border-radius:50%; object-fit:cover; }
+.recent-users .avatar{ width:48px; height:48px; }
+canvas{ width:100% !important; }
+.navbar .nav-link{ color:var(--muted); }
+.navbar .nav-link:hover{ color:var(--text); }
+.btn-primary{ background:var(--primary); border-color:var(--primary); }
